@@ -4,6 +4,7 @@ class employee:
         self.salary=salary
     def salarys(self):
         return self.salary
+    
 class regular_employee(employee):
     def __init__(self,name,salary,special_allowance,bonus):
         super().__init__(name,salary)
@@ -18,9 +19,11 @@ class regular_employee(employee):
             tax=0
         net_payable=salary-pf-tax
         return salary,net_payable
+    
 class contract_employee(employee):
   pass
-class manager():
+
+class manager(employee):
     def __init__(self,name,salary,special_allowance,bonus,hra,da):
         super().__init__(name,salary)
         self.special_allowance=special_allowance
@@ -39,7 +42,9 @@ class manager():
         net_payable=salary-pf-tax
         return salary,net_payable
 
-a=regular_employee("fjf",356887,3577,587)
-print(a.salarys())
-b=contract_employee("ge",4845)
-print(b.salarys())
+a=regular_employee("Ashok",356887,3577,587)
+print(f"Employee - {a.name}, Total Salary ={a.salarys()[0]} rupees, Net Payable ={a.salarys()[1]} rupees")
+b=contract_employee("Getha",14845)
+print(f"Contract Employee - {b.name}, Payable Salary= {b.salarys()} rupees")
+c=manager("Brandon",80000,5000,1000,10000,5459)
+print(f"Manger-{c.name},Total Salary ={c.salarys()[0]} rupees, Net Payable ={c.salarys()[1]} rupees")
